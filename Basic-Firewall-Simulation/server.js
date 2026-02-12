@@ -1,0 +1,26 @@
+const express = require('express');
+const path = require('path');
+const app = express();
+const dotenv = require('dotenv');
+const cors = require('cors');
+const morgan = require('morgan');
+const cookieParser = require('cookie-parser');
+
+dotenv.config();
+require('./config/db');
+app.use(morgan('dev'));
+// app.use(cors());
+app.use(cors({ origin: "http://13.60.51.112" }));
+
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+
+// Routes
+app.use('/api/v1/auth', require('./routes/authRoutes'));
+app.use('/api/v1/firewall', require('./routes/firewallRoutes'));
+
+// Server Start
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

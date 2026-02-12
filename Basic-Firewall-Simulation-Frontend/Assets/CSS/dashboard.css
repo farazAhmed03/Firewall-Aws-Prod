@@ -1,0 +1,179 @@
+body {
+  background-color: #f0f0f0;
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar {
+  padding: 0.8rem 1rem;
+}
+
+#simulation-area {
+  width: 100%;
+  max-width: 800px;
+  height: 300px;
+  border: 2px solid #333;
+  position: relative;
+  background-color: #fff;
+  margin: 0 auto 30px;
+}
+
+#client, #firewall, #server {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  top: 125px;
+}
+
+#client {
+  left: 50px;
+  background: url('https://img.icons8.com/color/48/000000/computer.png') no-repeat center;
+  background-size: contain;
+}
+
+#firewall {
+  top: 50px;
+  left: 375px;
+  width: 20px;
+  height: 200px;
+  background-color: #ff4444;
+}
+
+#server {
+  right: 50px;
+  background: url('https://img.icons8.com/color/48/000000/server.png') no-repeat center;
+  background-size: contain;
+}
+
+.add-rule-btn {
+  width: auto;
+}
+
+
+/* Packet Ball Styles */
+.packet-ball {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 140px;
+  left: 100px;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.permit {
+  background: radial-gradient(circle, #4caf50, #2e7d32);
+  animation: moveToServer 2s linear forwards;
+}
+
+.deny {
+  background: radial-gradient(circle, #f44336, #d32f2f);
+  animation: bounceBack 1s linear forwards;
+}
+
+@keyframes moveToServer {
+  0% { left: 100px; transform: scale(1); }
+  100% { left: 700px; transform: scale(1.2); }
+}
+
+@keyframes bounceBack {
+  0% { left: 100px; }
+  50% { left: 375px; }
+  100% { left: 100px; opacity: 0; }
+}
+
+/* Animation Effects */
+#firewall.open {
+  background-color: #4caf50;
+  animation: softShake 0.3s ease-in-out;
+}
+
+@keyframes softShake {
+  0% { transform: scale(1) translateX(0); }
+  25% { transform: scale(1.05) translateX(-3px); }
+  50% { transform: scale(1.05) translateX(3px); }
+  75% { transform: scale(1.05) translateX(-2px); }
+  100% { transform: scale(1) translateX(0); }
+}
+
+#firewall.blocked {
+  background-color: #ff0000;
+  animation: hardShake 0.4s ease-in-out;
+}
+
+@keyframes hardShake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+  #client, #server {
+    width: 35px;
+    height: 35px;
+    top: 110px;
+  }
+
+  #firewall {
+    left: 160px;
+    height: 160px;
+    top: 70px;
+    width: 12px;
+  }
+
+  .packet-ball {
+    width: 12px;
+    height: 12px;
+    top: 135px;
+  }
+
+  @keyframes moveToServer {
+    0% { left: 100px; }
+    100% { left: 240px; }
+  }
+
+  @keyframes bounceBack {
+    0% { left: 100px; }
+    50% { left: 160px; }
+    100% { left: 100px; opacity: 0; }
+  }
+
+  .form-toggle {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .form-toggle button {
+    flex: 1;
+    margin: 0 2px;
+  }
+
+  #rule-form, #packet-form {
+    display: none;
+  }
+
+  #rule-form.show,
+  #packet-form.show {
+    display: block;
+  }
+
+  #rule-form .form-control,
+  #packet-form .form-control,
+  #packet-form .form-select {
+    margin-bottom: 10px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+  
+  .add-rule-btn {
+    width: 100%;
+  }
+
+}
