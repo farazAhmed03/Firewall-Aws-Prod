@@ -1,3 +1,6 @@
+const BASE_URL = '/api/v1';
+
+
 // Authentication Handler - Register and Login functionality
 document.addEventListener('DOMContentLoaded', () => {
   const registerBtn = document.getElementById('registerBtn');
@@ -28,7 +31,7 @@ async function registerUser(event) {
   }
 
   try {
-    const response = await fetch('', {
+    const response = await fetch(`${BASE_URL}/auth/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -62,7 +65,7 @@ async function loginUser(event) {
   const password = document.getElementById('password').value.trim();
 
   try {
-    const response = await fetch('', {
+    const response = await fetch(`${BASE_URL}/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

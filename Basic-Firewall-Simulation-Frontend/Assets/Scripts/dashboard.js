@@ -1,4 +1,4 @@
-const BASE_URL = 'localhost:3000/api/v1';
+const BASE_URL = '/api/v1';
 const token = localStorage.getItem('token');
 
 if (!token) {

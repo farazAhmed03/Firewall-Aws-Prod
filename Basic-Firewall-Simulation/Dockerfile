@@ -1,6 +1,12 @@
-FROM node:latest
-RUN npm install -g nodemon 
-COPY . /usr/share/nginx/html
-RUN npm install
-EXPOSE 3000
-CMD [ "node", "server.js"]
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install --omit=dev
+
+COPY . .
+
+EXPOSE 5000
+
+CMD ["node", "server.js"]

@@ -1,12 +1,6 @@
-# Node dependencies
-node_modules/
-
-# Environment files
+node_modules
+npm-debug.log
+.git
+.gitignore
 .env
-
-# Logs
-*.log
-
-# OS files
-.DS_Store
-Thumbs.db 
+README.md
