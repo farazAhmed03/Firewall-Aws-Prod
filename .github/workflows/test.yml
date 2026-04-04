@@ -1,0 +1,39 @@
+name: Basic CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test-app:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Code checkout
+        uses: actions/checkout@v4
+
+      - name: Verify Docker
+        run: docker --version
+
+      - name: Build and start containers
+        run: docker compose up -d --build
+
+      - name: Show running containers
+        run: docker ps
+
+      - name: Wait for services
+        run: sleep 15
+
+      - name: Check frontend
+        run: curl -I http://localhost
+
+      - name: Check backend
+        run: curl -I http://localhost:5000
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down

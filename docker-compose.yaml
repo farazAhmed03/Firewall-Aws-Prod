@@ -3,21 +3,23 @@ version: "3.9"
 services:
   frontend:
     build:
-      context: ./frontend
+      context: ./Basic-Firewall-Simulation-Frontend
       dockerfile: Dockerfile
     ports:
       - "80:80"
     container_name: frontend
+    depends_on:
+      - backend
 
   backend:
     build:
-      context: ./backend
+      context: ./Basic-Firewall-Simulation
       dockerfile: Dockerfile
     ports:
-      - "3000:3000"
+      - "5000:5000"
     container_name: backend
     env_file:
-      - ./backend/.env
+      - ./Basic-Firewall-Simulation/.env
     depends_on:
       - mongo
 

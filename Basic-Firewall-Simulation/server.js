@@ -10,7 +10,10 @@ dotenv.config();
 require('./config/db');
 app.use(morgan('dev'));
 // app.use(cors());
-app.use(cors({ origin: "http://13.60.51.112" }));
+app.use(cors({
+  origin: process.env.FRONTEND_URL || true,
+  credentials: true
+}));
 
 
 app.use(express.json());
