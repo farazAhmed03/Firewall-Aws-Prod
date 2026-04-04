@@ -1,10 +1,7 @@
-name: Basic CI/CD
+name: Basic CI/CD Improved
 
 on:
   push:
-    branches:
-      - main
-  pull_request:
     branches:
       - main
 
@@ -16,24 +13,45 @@ jobs:
       - name: Code checkout
         uses: actions/checkout@v4
 
-      - name: Verify Docker
-        run: docker --version
+      # 🔹 Step 1: Create .env (IMPORTANT)
+      - name: Create backend .env
+        run: | 
+            cat > ./Basic-Firewall-Simulation/.env <<EOF 
+            PORT=${{ secrets.PORT }}
+            URI=${{ secrets.URI }}
+            JWT_SECRET=${{ secrets.JWT_SECRET }}
+            FRONTEND_URL=${{ secrets.FRONTEND_URL }}
+            EOF
 
-      - name: Build and start containers
-        run: docker compose up -d --build
+      # 🔹 Step 2: Build images
+      - name: Build Docker images
+        run: docker compose build
 
+      # 🔹 Step 3: Run containers
+      - name: Start containers
+        run: docker compose up -d
+
+      # 🔹 Step 4: Show containers
       - name: Show running containers
         run: docker ps
 
+      # 🔹 Step 5: Show logs (IMPORTANT)
+      - name: Show logs
+        run: docker compose logs
+
+      # 🔹 Step 6: Wait for app
       - name: Wait for services
         run: sleep 15
 
+      # 🔹 Step 7: Test frontend
       - name: Check frontend
         run: curl -I http://localhost
 
+      # 🔹 Step 8: Test backend
       - name: Check backend
         run: curl -I http://localhost:5000
 
+      # 🔹 Step 9: Cleanup
       - name: Stop containers
         if: always()
         run: docker compose down
