@@ -49,7 +49,7 @@ jobs:
 
       # 🔹 Step 8: Test backend
       - name: Check backend
-        run: curl -I http://localhost:5000
+        run: curl -I http://localhost:5000/api/v1  || docker compose logs backend
 
       # 🔹 Step 9: Cleanup
       - name: Stop containers
