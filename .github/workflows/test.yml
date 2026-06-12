@@ -17,10 +17,10 @@ jobs:
       - name: Create backend .env
         run: | 
             cat > ./Basic-Firewall-Simulation/.env <<EOF 
-            PORT=${{ secrets.PORT }}
-            URI=${{ secrets.URI }}
-            JWT_SECRET=${{ secrets.JWT_SECRET }}
-            FRONTEND_URL=${{ secrets.FRONTEND_URL }}
+            PORT=5000
+            URI=mongodb://mongo:27017/firewall
+            JWT_SECRET=test_secret
+            FRONTEND_URL=http://localhost
             EOF
 
       # 🔹 Step 2: Build images
@@ -45,11 +45,11 @@ jobs:
 
       # 🔹 Step 7: Test frontend
       - name: Check frontend
-        run: curl -I http://localhost
+        run: curl -f http://localhost
 
       # 🔹 Step 8: Test backend
       - name: Check backend
-        run: curl -I http://localhost:5000/api/v1  || docker compose logs backend
+        run: curl -f http://localhost:5000/api/v1/health || docker compose logs backend 
 
       # 🔹 Step 9: Cleanup
       - name: Stop containers

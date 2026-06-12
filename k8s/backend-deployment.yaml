@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: 957877468220.dkr.ecr.us-east-1.amazon.com/firewall-backend:v1
+          image: 957877468220.dkr.ecr.us-east-1.amazonaws.com/firewall-backend:v1
           ports:
             - containerPort: 5000
           env:
