@@ -11,7 +11,7 @@ on:
 
 env:
   AWS_REGION: us-east-1
-  AWS_ACCOUNT_ID: 244924579304
+  AWS_ACCOUNT_ID: ${{secrets.AWS_ACCOUNT_ID}}
   BACKEND_IMAGE: backend
   FRONTEND_IMAGE: frontend
 
