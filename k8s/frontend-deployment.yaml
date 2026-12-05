@@ -15,6 +15,6 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: 957877468220.dkr.ecr.us-east-1.amazonaws.com/firewall-frontend:v1
+          image: 244924579304.dkr.ecr.us-east-1.amazonaws.com/frontend:v1
           ports:
             - containerPort: 80
